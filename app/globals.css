@@ -1,26 +1,132 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: 16px;
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* One soft colour per service in the calendar. */
+:root {
+  --service-1: #7fd8cf;
+  --service-2: #fbaac5;
+  --service-3: #ffc773;
+  --service-4: #bba8de;
+  --service-5: #b5def5;
+  --service-6: #e6e8ec;
+}
+/* Hatching marks time when a staff member isn't working. */
+.off-hours {
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1l2-2M0 6L6 0M5 7l2-2' stroke='%23c9c6c1'/%3E%3C/svg%3E");
+}
+
+/* No shadows anywhere */
+@theme {
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+}
+
+:root {
+  --background: #faf9f7;
+  --foreground: #1f1c1a;
+  --card: #ffffff;
+  --card-foreground: #1f1c1a;
+  --popover: #ffffff;
+  --popover-foreground: #1f1c1a;
+  --primary: #6b2c55;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f1ed;
+  --secondary-foreground: #1f1c1a;
+  --muted: #f3f1ed;
+  --muted-foreground: #6f6a64;
+  --accent: #f3f1ed;
+  --accent-foreground: #1f1c1a;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e8e5e0;
+  --input: #e8e5e0;
+  --ring: #6b2c55;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 8px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1f1c1a;
+  --sidebar-primary: #6b2c55;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f1ed;
+  --sidebar-accent-foreground: #1f1c1a;
+  --sidebar-border: #e8e5e0;
+  --sidebar-ring: #6b2c55;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-sm text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* A new booking appearing in the calendar. */
+@keyframes booking-highlight {
+  from {
+    outline: 3px solid var(--primary);
+    transform: scale(1.04);
+  }
+  to {
+    outline: 3px solid transparent;
+    transform: scale(1);
+  }
+}
+.booking-highlight {
+  animation: booking-highlight 250ms ease-out;
 }
